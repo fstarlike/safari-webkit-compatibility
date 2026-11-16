@@ -1,0 +1,13 @@
+{
+  "name": "safari-webkit-compatibility",
+  "version": "1.0.0",
+  "description": "Audit, fix and verify websites for Safari on iPhone, iPad and macOS: viewport and safe areas, keyboard, forms, media, PWA, ITP, accessibility and performance. Ships the skill plus a read-only safari-auditor agent.",
+  "author": {
+    "name": "Farzad Hoseinzade",
+    "url": "https://delonix.biz"
+  },
+  "homepage": "https://delonix.biz/skills/safari-webkit-compatibility",
+  "repository": "https://github.com/fstarlike/safari-webkit-compatibility",
+  "license": "MIT",
+  "keywords": ["safari", "webkit", "ios", "macos", "compatibility", "qa", "accessibility", "performance"]
+}

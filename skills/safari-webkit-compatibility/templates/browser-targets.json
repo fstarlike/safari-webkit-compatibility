@@ -1,0 +1,30 @@
+{
+  "as_of": "2026-11-16",
+  "release_channel": {
+    "safari_stable": {"version": "27.2", "released": "2026-10-26", "required": true},
+    "safari_beta": {"version": "27.3", "released": "2026-11-03", "required": false, "informational_only": true},
+    "safari_technology_preview": {"release": 256, "released": "2026-11-04", "informational_only": true}
+  },
+  "project_support_policy": {
+    "current_safari": "required",
+    "safari_26_6": "recommended_if_audience_uses_it",
+    "safari_18_6": "optional_based_on_analytics_and_project_contract",
+    "iOS_real_device": "required_for_final_verified_claim",
+    "macOS_real_safari": "required_for_final_verified_claim",
+    "WKWebView": "only_when_product_embeds_webview",
+    "home_screen_pwa": "only_when_product_is_pwa",
+    "private_browsing": "required_for_auth_and_storage_flows"
+  },
+  "qa_viewports_css_px": [
+    {"name":"narrow phone", "width":320,"height":640},
+    {"name":"phone portrait", "width":375,"height":667},
+    {"name":"phone portrait large", "width":390,"height":844},
+    {"name":"phone landscape", "width":844,"height":390},
+    {"name":"foldable narrow split", "width":385,"height":571},
+    {"name":"tablet portrait", "width":768,"height":1024},
+    {"name":"tablet landscape", "width":1024,"height":768},
+    {"name":"desktop compact", "width":1280,"height":800},
+    {"name":"desktop", "width":1440,"height":900}
+  ],
+  "disclaimer": "Synthetic viewport tests are not equivalent to real iPhone Safari. Measure actual OS browser versions on devices."
+}

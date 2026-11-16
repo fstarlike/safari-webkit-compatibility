@@ -1,0 +1,22 @@
+{
+  "name": "delonix",
+  "description": "Agent skills and plugins by Farzad Hoseinzade (delonix.biz).",
+  "owner": {
+    "name": "Farzad Hoseinzade",
+    "url": "https://delonix.biz"
+  },
+  "plugins": [
+    {
+      "name": "safari-webkit-compatibility",
+      "source": "./",
+      "description": "Safari and WebKit compatibility skill with a read-only safari-auditor agent.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Farzad Hoseinzade",
+        "url": "https://delonix.biz"
+      },
+      "homepage": "https://delonix.biz/skills/safari-webkit-compatibility",
+      "license": "MIT"
+    }
+  ]
+}
