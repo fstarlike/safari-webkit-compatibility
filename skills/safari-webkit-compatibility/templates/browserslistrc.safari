@@ -1,0 +1,26 @@
+# Safari-aware .browserslistrc starter templates
+# Copy ONE of the two profiles below into your project's `.browserslistrc`
+# (or `"browserslist"` in `package.json`) and align with `templates/browser-targets.json`.
+#
+# Important: browserslist ONLY affects tools that read it (Autoprefixer, PostCSS, Babel,
+# SWC, Lightning CSS, browserslist-to-esbuild). It does NOT automatically polyfill runtime
+# Web APIs or verify Safari rendering.
+
+# ---------------------------------------------------------------------------
+# Profile A — Modern Apple-aligned baseline (Safari 26.6 + 27.2 stable)
+# ---------------------------------------------------------------------------
+# safari >= 26.6
+# ios_saf >= 26.6
+# last 2 chrome versions
+# last 2 firefox versions
+# last 2 edge versions
+
+# ---------------------------------------------------------------------------
+# Profile B — Broad production / enterprise baseline (includes Safari 18.6+)
+# ---------------------------------------------------------------------------
+safari >= 18.6
+ios_saf >= 18.6
+last 2 chrome versions
+last 2 firefox versions
+last 2 edge versions
+not dead

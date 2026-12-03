@@ -1,24 +1,43 @@
-# Executable helpers
+# Executable helpers (v2.0)
 
-## Offline heuristic source scanner
+## 1. Offline static code & build-config scanner
 
-`python3 scripts/safari_static_audit.py . --json /tmp/safari-risk.json`
+```bash
+python3 -I scripts/safari_static_audit.py /path/to/site --target-safari 27.2 --json /tmp/safari-risk.json
+python3 -I scripts/safari_static_audit.py /path/to/site --format markdown --out /tmp/safari-risk.md
+python3 -I scripts/safari_static_audit.py /path/to/site --format sarif --out /tmp/safari-risk.sarif --fail-on high
+```
 
-- Uses Python stdlib only, scans source-ish extensions and skips generated/vendor folders by default.
-- Risk flags are **not confirmed bugs**. Multiline HTML, generated CSS, CSS-in-JS, templating and AST semantics may be missed. It doesn't run Safari.
-- Report excludes source snippets by default for privacy. `--show-snippets` opts into excerpts (might expose confidential code). No network or file changes except the specified JSON report.
-- Optional unit tests: `python3 -m unittest discover -s tests -p 'test_*.py'`.
+- Uses Python 3.10+ stdlib only; zero network requests and zero project mutations.
+- Scans HTML, JSX/TSX, Vue, Svelte, Astro, PHP, CSS/SCSS/Less, JS/TS, Tailwind height/input utilities, multiline HTML/JSX tags, and build configs (`package.json`, `.browserslistrc`, `tsconfig.json`, `vite.config.*`, `manifest.*`).
+- Recognizes progressive enhancement (`100vh` paired with `100svh`/`100dvh`) to avoid false positives, and supports reviewed inline suppressions (`/* safari-audit-ignore: S003 */` or `// safari-audit-ignore: S006`).
+- Risk flags are **not confirmed bugs**. Report excludes source snippets by default; pass `--show-snippets` only when safe.
+- Unit tests: `python3 -m unittest discover -s tests -p 'test_*.py'`.
 
-## Real Safari Web Inspector runtime probe
+## 2. Real Safari Web Inspector runtime probe
 
-Open the page you own in Safari Web Inspector Console, paste contents of `scripts/safari_runtime_probe.js` and run. It logs `window.__safariProbeResult` with viewport, feature support, potential overflowing elements, media MIME flags and navigation timing. It does **not** read cookies/forms or make network calls. Avoid putting copied logs from authenticated/PII pages in public issue trackers; UA still provides device context.
+Open a page you own in Safari Web Inspector Console (or evaluate via Safari MCP), paste `scripts/safari_runtime_probe.js`, and run. It logs `window.__safariProbeResult` with:
+- Synthesized `warnings[]` summary
+- Computed safe-area insets (`top`/`right`/`bottom`/`left`), viewport meta parsing, and `visualViewport`
+- Overflowing elements, `position: sticky` overflow blockers, `<16px` mobile form controls, `<44×44` touch targets, autoplay `<video>` checks, broken images, and above-the-fold lazy images
+- Safari 26–27 CSS/JS capabilities, media codec support, `color-scheme`, and navigation timings
 
-Output is **diagnostic only**: a function existing doesn't mean it can successfully run; CSS.supports does not prove correct rendering; screen-size emulation doesn't model iPhone browser UI. Check real device behavior.
+Zero network calls and zero cookies/form values/PII collected. Output is **diagnostic only** and does not replace real iPhone + Mac Safari QA.
 
-## MDN Browser Compat Data (optional)
+## 3. Offline Safari feature support checker (`check_mdn_bcd.mjs`)
 
-`npm install --no-save @mdn/browser-compat-data` then
+Works out of the box using a built-in curated Safari 15–27 register, and automatically upgrades to the full MDN dataset when `@mdn/browser-compat-data` is installed locally (`npm install --no-save @mdn/browser-compat-data`). Zero automatic network requests.
 
-`node scripts/check_mdn_bcd.mjs css.properties.backdrop-filter api.VisualViewport`
+```bash
+node scripts/check_mdn_bcd.mjs --target 18.6 --format table css.properties.appearance.base-select api.VisualViewport
+node scripts/check_mdn_bcd.mjs --search tolerance
+node scripts/check_mdn_bcd.mjs --target 26.6 --strict css.properties.fit-tolerance
+```
 
-A feature's exact BCD key can change; inspect the package for the appropriate path. Keep the npm package current. Version metadata is not verification of a browser behavior. See `references/17-sources.md` for Apple release notes.
+## 4. Skill self-validator (`validate_skill.py`)
+
+```bash
+python3 scripts/validate_skill.py
+```
+
+Verifies manifest JSON, YAML frontmatter, version alignment, internal markdown links, Python/Node syntax, unit tests, and zero false positives on `examples/`.

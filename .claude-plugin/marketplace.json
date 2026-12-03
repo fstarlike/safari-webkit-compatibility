@@ -9,8 +9,8 @@
     {
       "name": "safari-webkit-compatibility",
       "source": "./",
-      "description": "Safari and WebKit compatibility skill with a read-only safari-auditor agent.",
-      "version": "1.0.0",
+      "description": "Safari and WebKit compatibility skill (v2) with build-target auditing, runtime probe, WebKit smoke suite, and a read-only safari-auditor agent.",
+      "version": "2.0.0",
       "author": {
         "name": "Farzad Hoseinzade",
         "url": "https://delonix.biz"

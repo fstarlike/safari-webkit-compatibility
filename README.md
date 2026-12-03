@@ -53,26 +53,40 @@ Or, in Claude Code, hand the read-only audit to the agent:
 
 > Use the safari-auditor agent to check the storefront for Safari issues.
 
-Run the static audit yourself (Python 3, no dependencies):
+Run the static + build-config audit yourself (Python 3.10+, zero dependencies):
 
 ```bash
-python3 skills/safari-webkit-compatibility/scripts/safari_static_audit.py /path/to/site --json /tmp/safari-findings.json
+python3 -I skills/safari-webkit-compatibility/scripts/safari_static_audit.py /path/to/site --target-safari 27.2 --json /tmp/safari-findings.json
+# Or export Markdown / SARIF and fail CI on high-risk hits:
+python3 -I skills/safari-webkit-compatibility/scripts/safari_static_audit.py /path/to/site --format markdown --out /tmp/safari-findings.md
 ```
 
-Its hits are risks, not confirmed bugs. Real Safari on a real iPhone and Mac is still the final check.
+Check Safari feature support offline (works out of the box with curated Safari 15–27 data, or full MDN BCD when installed):
+
+```bash
+node skills/safari-webkit-compatibility/scripts/check_mdn_bcd.mjs --target 18.6 --format table css.properties.appearance.base-select api.VisualViewport
+```
+
+Validate the skill repository integrity and unit tests:
+
+```bash
+python3 skills/safari-webkit-compatibility/scripts/validate_skill.py
+```
+
+Static hits are risks, not confirmed bugs. Real Safari on a real iPhone and Mac is still the final check.
 
 ## Layout
 
 ```text
-.claude-plugin/          plugin and marketplace manifests
+.claude-plugin/          plugin and marketplace manifests (v2.0.0)
 agents/safari-auditor.md read-only audit agent (Claude Code)
 skills/safari-webkit-compatibility/
-  SKILL.md               method, gates and reading map
+  SKILL.md               method, gates, commands and reading map
   references/            20 focused guides (01-versions … 20-real-device protocol)
-  scripts/               static audit, runtime probe, MDN BCD check
-  templates/             browser targets, audit report, bug report
-  tests/                 Playwright WebKit config and smoke tests, audit unit tests
-  examples/              safe-area CSS and media playback patterns
+  scripts/               static + config audit, runtime probe v2, offline BCD check, skill validator
+  templates/             browser targets, .browserslistrc, build pipeline checklist, audit & bug reports
+  tests/                 ESM-safe Playwright WebKit config/smoke suite, Python unit tests
+  examples/              safe-area CSS and media playback patterns (0 false positives)
 ```
 
 ## License

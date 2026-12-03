@@ -1,7 +1,7 @@
 {
   "name": "safari-webkit-compatibility",
-  "version": "1.0.0",
-  "description": "Audit, fix and verify websites for Safari on iPhone, iPad and macOS: viewport and safe areas, keyboard, forms, media, PWA, ITP, accessibility and performance. Ships the skill plus a read-only safari-auditor agent.",
+  "version": "2.0.0",
+  "description": "Audit, fix and verify websites for Safari on iPhone, iPad and macOS: viewport and safe areas, keyboard, forms, media, PWA, ITP, accessibility, performance, and build-pipeline targets. Ships the skill, offline static/config/BCD scanners, runtime probe, Playwright WebKit templates, and a read-only safari-auditor agent.",
   "author": {
     "name": "Farzad Hoseinzade",
     "url": "https://delonix.biz"

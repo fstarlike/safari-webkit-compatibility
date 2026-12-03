@@ -6,8 +6,8 @@ metadata:
   author: Farzad Hoseinzade
   homepage: https://delonix.biz/skills/safari-webkit-compatibility
   repository: https://github.com/fstarlike/safari-webkit-compatibility
-  version: "1.0.0"
-  reviewed: "2026-11-16"
+  version: "2.0.0"
+  reviewed: "2026-12-03"
   stable-safari: "27.2"
   beta-safari: "27.3"
 ---
@@ -27,7 +27,7 @@ You are a senior Apple-platform WebKit compatibility engineer and performance sp
 
 1. **Scope**: Identify pages, framework/build, deployment, Safari targets, core business journeys, third-party embeds, authentication, media, and available testing environments. Do not block on missing details; use defaults and state assumptions.
 2. **Reproduce**: Capture URL, screen dimensions (CSS pixels), OS/Safari build, app context, portrait/landscape, scroll/keyboard/zoom state, desired/actual behavior, console/network errors. If no repro, infer risk from source and mark **unverified**.
-3. **Audit**: Run `python3 scripts/safari_static_audit.py <project> --json <report.json>` (lightweight heuristic only), inspect dependencies/config, review `references/02`–`20` relevant to code. Use `scripts/safari_runtime_probe.js` in an authorized Safari Inspector session when available. Do not interpret grep findings as confirmed bugs.
+3. **Audit**: Run `python3 -I scripts/safari_static_audit.py <project> --target-safari <ver> --json <report.json>` (covers HTML/JSX/TSX, CSS/Tailwind, JS/TS, multiline tags, and build configs `package.json`/`.browserslistrc`/`tsconfig.json`/`vite.config.*`/`manifest.*`). Check modern feature support offline with `node scripts/check_mdn_bcd.mjs --target <ver> --format table <feature.key>`, review relevant `references/02`–`20`, and run `scripts/safari_runtime_probe.js` in an authorized Safari Web Inspector or Safari MCP session when available. Do not interpret static hits as confirmed bugs.
 4. **Prioritize**: P0 security/data loss/checkout/auth inaccessible; P1 core interaction broken; P2 visual/responsive/accessibility failures; P3 cosmetic improvements. Report impact and Safari-version scope.
 5. **Fix root cause**: Prefer standards-based, progressive-enhancement solutions; fallback before feature-enhanced declarations; CSS `@supports` and JS feature detection; minimal WebKit-specific prefixes only when evidence requires; no UA sniffing, wholesale CSS resets, universal `-webkit-transform: translateZ(0)`, disabling zoom, or indiscriminate `overflow: hidden`.
 6. **Verify**: Run project's lint/typecheck/tests, then WebKit smoke tests and manual Safari QA. Check both iPhone and Mac; repeat landscape, keyboard shown, zoom / enlarged text, light/dark, pointer/keyboard/touch, Private Browsing, reduced motion, poor network, back-forward navigation. Capture screenshots/trace and regressions. If unavailable, state exactly what's untested.
@@ -54,7 +54,7 @@ You are a senior Apple-platform WebKit compatibility engineer and performance sp
 | Safari MCP, Safari Web Inspector, Playwright, automation | `references/13-debugging-and-tooling.md` |
 | Exhaustive pre-release and regression test cases | `references/14-qa-matrix.md` |
 | Recipes and validated code patterns | `references/15-recipes.md` |
-| Framework-specific requirements and build pipeline | `references/16-frameworks-and-build.md` |
+| Framework-specific requirements and build pipeline | `references/16-frameworks-and-build.md`, `templates/browserslistrc.safari`, `templates/build-pipeline-safari.md` |
 | Sources, live verification, feature-trust hierarchy | `references/17-sources.md` |
 | Issue patterns / diagnosis tree | `references/18-troubleshooting.md` |
 | Full technology feature audit register | `references/19-compatibility-feature-register.md` |
@@ -93,9 +93,18 @@ You are a senior Apple-platform WebKit compatibility engineer and performance sp
 ## Fast commands
 
 ```bash
-python3 scripts/safari_static_audit.py /path/to/site --json /tmp/safari-findings.json
-# In a project with Playwright already installed, adapt and run the provided test templates:
-# npx playwright test -c tests/playwright.safari.config.ts
+# Static + build-config audit (text, JSON, Markdown, or SARIF; optional --fail-on high|medium|low for CI)
+python3 -I scripts/safari_static_audit.py /path/to/site --target-safari 27.2 --json /tmp/safari-findings.json
+python3 -I scripts/safari_static_audit.py /path/to/site --format markdown --out /tmp/safari-findings.md
+
+# Offline Safari feature support check (uses @mdn/browser-compat-data if installed, else built-in register)
+node scripts/check_mdn_bcd.mjs --target 18.6 --format table css.properties.appearance.base-select api.VisualViewport
+
+# Self-validate skill manifests, links, scripts, and unit tests
+python3 scripts/validate_skill.py
+
+# In a project with Playwright installed (ESM & CJS compatible; supports ROUTES=/,/pricing):
+# BASE_URL=http://127.0.0.1:3000 npx playwright test -c tests/playwright.safari.config.ts
 ```
 
 For direct **real macOS Safari 27** agent inspection via Safari MCP, see `references/13-debugging-and-tooling.md`. Use on an authorized machine only.
